@@ -152,7 +152,10 @@ export default function Profile() {
   const spentPct   = user.spendingLimit ? Math.round((user.totalSpent / user.spendingLimit) * 100) : 0;
   const income     = user.monthlyIncome || user.annualIncome;
   const incomeType = user.monthlyIncome ? "Monthly" : "Annual";
-  const initials   = `${user.fname?.[0] || ""}${user.lname?.[0] || ""}`.toUpperCase();
+  const f = typeof user.fname === "string" ? user.fname.trim() : "";
+  const l = typeof user.lname === "string" ? user.lname.trim() : "";
+  let initials = `${f.charAt(0)}${l.charAt(0)}`.toUpperCase();
+  if (!initials && user.email) initials = user.email.charAt(0).toUpperCase();
 
 
   const CATEGORY_ICONS = {

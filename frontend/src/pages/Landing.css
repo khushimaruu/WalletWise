@@ -111,6 +111,7 @@
   flex: 1;
   max-width: 520px;
   animation: fadeUp 0.5s ease both;
+
 }
 
 .hero-badge {
@@ -158,6 +159,7 @@
   line-height: 1.7;
   margin-bottom: 36px;
   max-width: 440px;
+
 }
 
 .hero-actions {
@@ -443,7 +445,9 @@
     gap: 48px;
   }
 
-.feature-icon { filter: grayscale(1) brightness(5); }
+  .feature-icon {
+    filter: grayscale(1) brightness(5);
+  }
 
   .hero-preview {
     width: 100%;

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "./AppLayout.css";
 
+
 const NAV = [
   { to: "/dashboard", icon: <GridIcon />, label: "Dashboard" },
   { to: "/details",   icon: <ListIcon />,  label: "Transactions" },
@@ -37,7 +38,13 @@ export default function AppLayout({ children }) {
             {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
             <span>Collapse</span>
           </button>
-          <button className="logout-btn" onClick={() => navigate("/")}>
+          <button className="logout-btn" onClick={() => {
+            import("../utils/cache").then(m => m.clearAllCache());
+            localStorage.removeItem("access_token");
+            localStorage.removeItem("refresh_token");
+            localStorage.removeItem("user");
+            navigate("/");
+          }}>
             <LogoutIcon />
             <span>Logout</span>
           </button>

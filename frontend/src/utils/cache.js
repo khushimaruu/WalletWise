@@ -19,5 +19,7 @@ export function clearAllCache() {
     localStorage.removeItem("profile_cache");
     localStorage.removeItem("profile_cache_time");
     localStorage.removeItem("categories_cache");
-localStorage.removeItem("categories_cache_time");
+    localStorage.removeItem("categories_cache_time");
+    localStorage.removeItem("transactions_cache_all");
+    localStorage.removeItem("transactions_cache_time_all");
 }

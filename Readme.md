@@ -1,86 +1,73 @@
-# Personal Finance Manager
+WalletWise 💼
 
-A web application to help users manage and track their personal finances. Users can record transactions, monitor expenses, and manage their financial data in one place.
+A simple, full-stack personal finance tracker to manage spending, savings, and budgets in one place.
+Built with React (Vite) + Django REST Framework + PostgreSQL (Neon).
 
-## Tech Stack
+✨ Features
+    Auth (JWT-based)
+    Onboarding (income, goals, categories)
+    Dashboard (expenses, savings, breakdowns)
+    Transactions (add / delete / categorize)
+    Category budgets (monthly limits)
+    Savings tracking
+    Profile management
+    Responsive UI
 
-Frontend:
-- React
-- Vite
-- JavaScript
-- CSS
+🧱 Stack
+    Frontend: React, Vite, Recharts
+    Backend: Django, DRF
+    Auth: JWT (SimpleJWT)
+    DB: PostgreSQL (Neon)
 
-Backend:
-- Django
-- Python
-- PostgreSQL / SQLite
+📁 Structure
+    BACKEND/
+    backend/
+        users/
+        transactions/
+        preferences/
+        savings/
+        categories/
+        manage.py
 
------------------------------------
+    frontend/
+    src/
+        components/
+        pages/
+        utils/
 
-## Project Setup
+⚙️ Setup
+    1. Backend
+    cd backend
 
-### Backend Setup
+    # create virtual environment
+    python -m venv venv
+    source venv/bin/activate      # mac/linux
+    venv\Scripts\activate         # windows
 
-1. Navigate to the backend folder
+    pip install -r requirements.txt
 
-cd backend
+    # create .env
+    DATABASE_URL=your_neon_db_url
 
-2. Create a virtual environment
+    python manage.py migrate
+    python manage.py runserver
 
-python -m venv venv
+    2. Frontend
+    cd frontend
+    npm install
+    npm run dev
 
-3. Activate the virtual environment
+🌱 Seed Data (optional)
+    python seed.py
 
-Windows:
-venv\Scripts\activate
+🔌 API (quick view)
+    /api/users/signup/
+    /api/users/login/
+    /api/transactions/
+    /api/preferences/
 
-Mac/Linux:
-source venv/bin/activate
+🔐 Env
+    DATABASE_URL=your_neon_connection_string
 
-4. Install dependencies
-
-pip install -r requirements.txt
-
-5. Create a `.env` file in same folder as manage.py
-
-The `.env` file is not committed to the repository, so it must be created manually.
-
-Example:
-DATABASE_URL= (add ur connection string from neon in single quotes)
-
-6. Apply database migrations
-
-python manage.py migrate
-
-7. Run the backend server
-
-python manage.py runserver
-
-Backend will run at:
-http://127.0.0.1:8000/
-
------------------------------------
-
-### Frontend Setup
-
-1. Navigate to the frontend folder
-
-cd frontend
-
-2. Install dependencies
-
-npm install
-
-3. Run the development server
-
-npm run dev
-
-Frontend will run at:
-http://localhost:5173/
-
------------------------------------
-
-## Notes
-
-- The `.env` file is excluded from the repository for security reasons.
-- Make sure Python and Node.js are installed before setup.
+📄 License
+    MIT

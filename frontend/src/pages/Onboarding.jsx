@@ -311,12 +311,12 @@ export default function Onboarding() {
                     />
                   </div>
                 </div>
-                {data.savingTarget && data.income && (
+                {data.savingTarget && data.income && Number(data.income) > 0 && (
                   <div className="ob-insight">
                     <span className="insight-icon"><Lightbulb size={18} color="yellow" /></span>
                     <span>
                       Saving 20% of your income means reaching your goal in ~
-                      {Math.ceil(data.savingTarget / (data.income * 0.2))}{" "}
+                      {Math.ceil(data.savingTarget / ((data.incomeType === "Annual" ? data.income / 12 : data.income) * 0.2))}{" "}
                       months.
                     </span>
                   </div>

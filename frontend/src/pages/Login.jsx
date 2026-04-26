@@ -31,13 +31,14 @@ export default function Login() {
         return;
       }
 
+      // Clear any cached data from previous user
+      const { clearAllCache } = await import("../utils/cache");
+      clearAllCache();
+
       // Save token for future API calls
       localStorage.setItem("access_token", data.tokens.access);
       localStorage.setItem("refresh_token", data.tokens.refresh);
       localStorage.setItem("user", JSON.stringify(data.user));
-      // Clear any cached data from previous user
-      localStorage.removeItem("dashboard_cache");
-      localStorage.removeItem("dashboard_cache_time");
       navigate("/dashboard");
 
     } catch (err) {

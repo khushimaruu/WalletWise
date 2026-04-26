@@ -40,22 +40,7 @@ export default function Landing() {
             <Link to="/login" className="btn-ghost-landing">Sign in</Link>
           </div>
 
-          <div className="hero-stats">
-            <div className="hs-item">
-              <span className="hs-num">128K+</span>
-              <span className="hs-label">Users</span>
-            </div>
-            <div className="hs-sep" />
-            <div className="hs-item">
-              <span className="hs-num">₹2.4B+</span>
-              <span className="hs-label">Tracked monthly</span>
-            </div>
-            <div className="hs-sep" />
-            <div className="hs-item">
-              <span className="hs-num">Free</span>
-              <span className="hs-label">Always</span>
-            </div>
-          </div>
+
         </div>
 
         {/* Preview card */}

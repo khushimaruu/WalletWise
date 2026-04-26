@@ -48,12 +48,12 @@ export default function Signup() {
         return;
       }
 
+      const { clearAllCache } = await import("../utils/cache");
+      clearAllCache();
+
       localStorage.setItem("access_token", data.tokens.access);
       localStorage.setItem("refresh_token", data.tokens.refresh);
       localStorage.setItem("user", JSON.stringify(data.user));
-      // Clear any cached data
-      localStorage.removeItem("dashboard_cache");
-      localStorage.removeItem("dashboard_cache_time");
       navigate("/onboarding");
 
     } catch (err) {
